@@ -1,0 +1,298 @@
+{
+  "0": {
+    "fact": {
+      "k": 0.031592,
+      "recall_bias": 0.015799,
+      "fatigue": -0.0478,
+      "training": 0.0647,
+      "stress": 0.0295
+    },
+    "narrative": {
+      "k": 0.019773,
+      "recall_bias": 0.014583,
+      "fatigue": -0.0478,
+      "training": 0.0647,
+      "stress": 0.0295
+    },
+    "spatial_sequence": {
+      "k": 0.022732,
+      "recall_bias": 0.01854,
+      "fatigue": -0.0478,
+      "training": 0.0647,
+      "stress": 0.0295
+    },
+    "procedural": {
+      "k": 0.016247,
+      "recall_bias": 0.046044,
+      "fatigue": -0.0478,
+      "training": 0.0647,
+      "stress": 0.0295
+    },
+    "other": {
+      "k": 0.020395,
+      "recall_bias": -0.009683,
+      "fatigue": -0.0478,
+      "training": 0.0647,
+      "stress": 0.0295
+    }
+  },
+  "1": {
+    "fact": {
+      "k": 0.030071,
+      "recall_bias": 0.016389,
+      "fatigue": 0.0945,
+      "training": 0.1276,
+      "stress": -0.3656
+    },
+    "narrative": {
+      "k": 0.018631,
+      "recall_bias": 0.010374,
+      "fatigue": 0.0945,
+      "training": 0.1276,
+      "stress": -0.3656
+    },
+    "spatial_sequence": {
+      "k": 0.023089,
+      "recall_bias": 0.023245,
+      "fatigue": 0.0945,
+      "training": 0.1276,
+      "stress": -0.3656
+    },
+    "procedural": {
+      "k": 0.012024,
+      "recall_bias": 0.057475,
+      "fatigue": 0.0945,
+      "training": 0.1276,
+      "stress": -0.3656
+    },
+    "other": {
+      "k": 0.020305,
+      "recall_bias": -0.016777,
+      "fatigue": 0.0945,
+      "training": 0.1276,
+      "stress": -0.3656
+    }
+  },
+  "2": {
+    "fact": {
+      "k": 0.02802,
+      "recall_bias": -0.004889,
+      "fatigue": 0.2252,
+      "training": -0.0418,
+      "stress": 0.2216
+    },
+    "narrative": {
+      "k": 0.022312,
+      "recall_bias": 0.00118,
+      "fatigue": 0.2252,
+      "training": -0.0418,
+      "stress": 0.2216
+    },
+    "spatial_sequence": {
+      "k": 0.024426,
+      "recall_bias": 0.009503,
+      "fatigue": 0.2252,
+      "training": -0.0418,
+      "stress": 0.2216
+    },
+    "procedural": {
+      "k": 0.011224,
+      "recall_bias": 0.039759,
+      "fatigue": 0.2252,
+      "training": -0.0418,
+      "stress": 0.2216
+    },
+    "other": {
+      "k": 0.022154,
+      "recall_bias": -0.018312,
+      "fatigue": 0.2252,
+      "training": -0.0418,
+      "stress": 0.2216
+    }
+  },
+  "3": {
+    "fact": {
+      "k": 0.032007,
+      "recall_bias": -0.024471,
+      "fatigue": 0.4742,
+      "training": 0.0731,
+      "stress": 0.0624
+    },
+    "narrative": {
+      "k": 0.023502,
+      "recall_bias": 0.006653,
+      "fatigue": 0.4742,
+      "training": 0.0731,
+      "stress": 0.0624
+    },
+    "spatial_sequence": {
+      "k": 0.02719,
+      "recall_bias": 0.013693,
+      "fatigue": 0.4742,
+      "training": 0.0731,
+      "stress": 0.0624
+    },
+    "procedural": {
+      "k": 0.012347,
+      "recall_bias": 0.051712,
+      "fatigue": 0.4742,
+      "training": 0.0731,
+      "stress": 0.0624
+    },
+    "other": {
+      "k": 0.021278,
+      "recall_bias": -0.0208,
+      "fatigue": 0.4742,
+      "training": 0.0731,
+      "stress": 0.0624
+    }
+  },
+  "4": {
+    "fact": {
+      "k": 0.031581,
+      "recall_bias": -0.025227,
+      "fatigue": -0.1865,
+      "training": -0.2181,
+      "stress": 0.2545
+    },
+    "narrative": {
+      "k": 0.024963,
+      "recall_bias": 0.02236,
+      "fatigue": -0.1865,
+      "training": -0.2181,
+      "stress": 0.2545
+    },
+    "spatial_sequence": {
+      "k": 0.027197,
+      "recall_bias": 0.013777,
+      "fatigue": -0.1865,
+      "training": -0.2181,
+      "stress": 0.2545
+    },
+    "procedural": {
+      "k": 0.013933,
+      "recall_bias": 0.054846,
+      "fatigue": -0.1865,
+      "training": -0.2181,
+      "stress": 0.2545
+    },
+    "other": {
+      "k": 0.020549,
+      "recall_bias": -0.022919,
+      "fatigue": -0.1865,
+      "training": -0.2181,
+      "stress": 0.2545
+    }
+  },
+  "5": {
+    "fact": {
+      "k": 0.032925,
+      "recall_bias": -0.030343,
+      "fatigue": -0.0659,
+      "training": -0.1658,
+      "stress": 0.138
+    },
+    "narrative": {
+      "k": 0.02667,
+      "recall_bias": 0.029255,
+      "fatigue": -0.0659,
+      "training": -0.1658,
+      "stress": 0.138
+    },
+    "spatial_sequence": {
+      "k": 0.029357,
+      "recall_bias": 0.019255,
+      "fatigue": -0.0659,
+      "training": -0.1658,
+      "stress": 0.138
+    },
+    "procedural": {
+      "k": 0.018074,
+      "recall_bias": 0.06413,
+      "fatigue": -0.0659,
+      "training": -0.1658,
+      "stress": 0.138
+    },
+    "other": {
+      "k": 0.020325,
+      "recall_bias": -0.011622,
+      "fatigue": -0.0659,
+      "training": -0.1658,
+      "stress": 0.138
+    }
+  },
+  "6": {
+    "fact": {
+      "k": 0.031018,
+      "recall_bias": -0.022218,
+      "fatigue": 0.0819,
+      "training": -0.0056,
+      "stress": 0.1364
+    },
+    "narrative": {
+      "k": 0.030966,
+      "recall_bias": 0.028666,
+      "fatigue": 0.0819,
+      "training": -0.0056,
+      "stress": 0.1364
+    },
+    "spatial_sequence": {
+      "k": 0.030441,
+      "recall_bias": 0.013852,
+      "fatigue": 0.0819,
+      "training": -0.0056,
+      "stress": 0.1364
+    },
+    "procedural": {
+      "k": 0.017439,
+      "recall_bias": 0.066154,
+      "fatigue": 0.0819,
+      "training": -0.0056,
+      "stress": 0.1364
+    },
+    "other": {
+      "k": 0.015973,
+      "recall_bias": -0.015168,
+      "fatigue": 0.0819,
+      "training": -0.0056,
+      "stress": 0.1364
+    }
+  },
+  "7": {
+    "fact": {
+      "k": 0.032385,
+      "recall_bias": -0.023999,
+      "fatigue": -0.0998,
+      "training": -0.1453,
+      "stress": -0.3258
+    },
+    "narrative": {
+      "k": 0.033431,
+      "recall_bias": 0.029804,
+      "fatigue": -0.0998,
+      "training": -0.1453,
+      "stress": -0.3258
+    },
+    "spatial_sequence": {
+      "k": 0.029587,
+      "recall_bias": 0.015076,
+      "fatigue": -0.0998,
+      "training": -0.1453,
+      "stress": -0.3258
+    },
+    "procedural": {
+      "k": 0.019312,
+      "recall_bias": 0.061442,
+      "fatigue": -0.0998,
+      "training": -0.1453,
+      "stress": -0.3258
+    },
+    "other": {
+      "k": 0.015536,
+      "recall_bias": -0.011634,
+      "fatigue": -0.0998,
+      "training": -0.1453,
+      "stress": -0.3258
+    }
+  }
+}

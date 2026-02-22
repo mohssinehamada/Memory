@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evolution Timeline</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --ink: #1b1f24;
+      --card: #ffffff;
+      --line: #dcd8cc;
+      --accent: #004e89;
+      --accent2: #ff6b35;
+      --accent3: #2a9d8f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f1ead8 0%, var(--bg) 25%);
+    }
+    .wrap { max-width: 1150px; margin: 0 auto; padding: 24px 16px 40px; }
+    h1 { margin: 0 0 6px; font-size: 2rem; }
+    .sub { margin: 0 0 16px; opacity: .78; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+      margin-bottom: 14px;
+    }
+    #k-chart, #ctx-chart { width: 100%; height: 320px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid #ece8de;
+      font-size: .92rem;
+    }
+    th { background: #f4f0e6; font-size: .82rem; text-transform: uppercase; }
+    .legend { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 0; font-size: .9rem; }
+    .dot { width: 10px; height: 10px; border-radius: 99px; display: inline-block; margin-right: 4px; }
+    .empty { border: 1px dashed var(--line); border-radius: 10px; padding: 16px; background: #fff; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Evolution Timeline</h1>
+    <p class="sub">Week-over-week drift in memory profile parameters.</p>
+
+    <section id="empty" class="empty" style="display:none;">
+      No evolution profile found. Run:<br /><br />
+      <code>python3 memory_observatory.py evolve --weeks 8 --export-profile</code>
+    </section>
+
+    <section id="content" style="display:none;">
+      <article class="card">
+        <strong>Decay k by memory type</strong>
+        <svg id="k-chart" viewBox="0 0 960 320" role="img" aria-label="Decay k trend"></svg>
+        <div class="legend" id="k-legend"></div>
+      </article>
+      <article class="card">
+        <strong>Global context drift (fatigue / stress / training)</strong>
+        <svg id="ctx-chart" viewBox="0 0 960 320" role="img" aria-label="Context trend"></svg>
+        <div class="legend" id="ctx-legend"></div>
+      </article>
+      <table>
+        <thead>
+          <tr>
+            <th>Week</th>
+            <th>Type</th>
+            <th>k</th>
+            <th>Recall Bias</th>
+            <th>Fatigue</th>
+            <th>Training</th>
+            <th>Stress</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </main>
+  <script>
+    const profile = {&quot;0&quot;:{&quot;fact&quot;:{&quot;k&quot;:0.031592,&quot;recall_bias&quot;:0.015799,&quot;fatigue&quot;:-0.0478,&quot;training&quot;:0.0647,&quot;stress&quot;:0.0295},&quot;narrative&quot;:{&quot;k&quot;:0.019773,&quot;recall_bias&quot;:0.014583,&quot;fatigue&quot;:-0.0478,&quot;training&quot;:0.0647,&quot;stress&quot;:0.0295},&quot;spatial_sequence&quot;:{&quot;k&quot;:0.022732,&quot;recall_bias&quot;:0.01854,&quot;fatigue&quot;:-0.0478,&quot;training&quot;:0.0647,&quot;stress&quot;:0.0295},&quot;procedural&quot;:{&quot;k&quot;:0.016247,&quot;recall_bias&quot;:0.046044,&quot;fatigue&quot;:-0.0478,&quot;training&quot;:0.0647,&quot;stress&quot;:0.0295},&quot;other&quot;:{&quot;k&quot;:0.020395,&quot;recall_bias&quot;:-0.009683,&quot;fatigue&quot;:-0.0478,&quot;training&quot;:0.0647,&quot;stress&quot;:0.0295}},&quot;1&quot;:{&quot;fact&quot;:{&quot;k&quot;:0.030071,&quot;recall_bias&quot;:0.016389,&quot;fatigue&quot;:0.0945,&quot;training&quot;:0.1276,&quot;stress&quot;:-0.3656},&quot;narrative&quot;:{&quot;k&quot;:0.018631,&quot;recall_bias&quot;:0.010374,&quot;fatigue&quot;:0.0945,&quot;training&quot;:0.1276,&quot;stress&quot;:-0.3656},&quot;spatial_sequence&quot;:{&quot;k&quot;:0.023089,&quot;recall_bias&quot;:0.023245,&quot;fatigue&quot;:0.0945,&quot;training&quot;:0.1276,&quot;stress&quot;:-0.3656},&quot;procedural&quot;:{&quot;k&quot;:0.012024,&quot;recall_bias&quot;:0.057475,&quot;fatigue&quot;:0.0945,&quot;training&quot;:0.1276,&quot;stress&quot;:-0.3656},&quot;other&quot;:{&quot;k&quot;:0.020305,&quot;recall_bias&quot;:-0.016777,&quot;fatigue&quot;:0.0945,&quot;training&quot;:0.1276,&quot;stress&quot;:-0.3656}},&quot;2&quot;:{&quot;fact&quot;:{&quot;k&quot;:0.02802,&quot;recall_bias&quot;:-0.004889,&quot;fatigue&quot;:0.2252,&quot;training&quot;:-0.0418,&quot;stress&quot;:0.2216},&quot;narrative&quot;:{&quot;k&quot;:0.022312,&quot;recall_bias&quot;:0.00118,&quot;fatigue&quot;:0.2252,&quot;training&quot;:-0.0418,&quot;stress&quot;:0.2216},&quot;spatial_sequence&quot;:{&quot;k&quot;:0.024426,&quot;recall_bias&quot;:0.009503,&quot;fatigue&quot;:0.2252,&quot;training&quot;:-0.0418,&quot;stress&quot;:0.2216},&quot;procedural&quot;:{&quot;k&quot;:0.011224,&quot;recall_bias&quot;:0.039759,&quot;fatigue&quot;:0.2252,&quot;training&quot;:-0.0418,&quot;stress&quot;:0.2216},&quot;other&quot;:{&quot;k&quot;:0.022154,&quot;recall_bias&quot;:-0.018312,&quot;fatigue&quot;:0.2252,&quot;training&quot;:-0.0418,&quot;stress&quot;:0.2216}},&quot;3&quot;:{&quot;fact&quot;:{&quot;k&quot;:0.032007,&quot;recall_bias&quot;:-0.024471,&quot;fatigue&quot;:0.4742,&quot;training&quot;:0.0731,&quot;stress&quot;:0.0624},&quot;narrative&quot;:{&quot;k&quot;:0.023502,&quot;recall_bias&quot;:0.006653,&quot;fatigue&quot;:0.4742,&quot;training&quot;:0.0731,&quot;stress&quot;:0.0624},&quot;spatial_sequence&quot;:{&quot;k&quot;:0.02719,&quot;recall_bias&quot;:0.013693,&quot;fatigue&quot;:0.4742,&quot;training&quot;:0.0731,&quot;stress&quot;:0.0624},&quot;procedural&quot;:{&quot;k&quot;:0.012347,&quot;recall_bias&quot;:0.051712,&quot;fatigue&quot;:0.4742,&quot;training&quot;:0.0731,&quot;stress&quot;:0.0624},&quot;other&quot;:{&quot;k&quot;:0.021278,&quot;recall_bias&quot;:-0.0208,&quot;fatigue&quot;:0.4742,&quot;training&quot;:0.0731,&quot;stress&quot;:0.0624}},&quot;4&quot;:{&quot;fact&quot;:{&quot;k&quot;:0.031581,&quot;recall_bias&quot;:-0.025227,&quot;fatigue&quot;:-0.1865,&quot;training&quot;:-0.2181,&quot;stress&quot;:0.2545},&quot;narrative&quot;:{&quot;k&quot;:0.024963,&quot;recall_bias&quot;:0.02236,&quot;fatigue&quot;:-0.1865,&quot;training&quot;:-0.2181,&quot;stress&quot;:0.2545},&quot;spatial_sequence&quot;:{&quot;k&quot;:0.027197,&quot;recall_bias&quot;:0.013777,&quot;fatigue&quot;:-0.1865,&quot;training&quot;:-0.2181,&quot;stress&quot;:0.2545},&quot;procedural&quot;:{&quot;k&quot;:0.013933,&quot;recall_bias&quot;:0.054846,&quot;fatigue&quot;:-0.1865,&quot;training&quot;:-0.2181,&quot;stress&quot;:0.2545},&quot;other&quot;:{&quot;k&quot;:0.020549,&quot;recall_bias&quot;:-0.022919,&quot;fatigue&quot;:-0.1865,&quot;training&quot;:-0.2181,&quot;stress&quot;:0.2545}},&quot;5&quot;:{&quot;fact&quot;:{&quot;k&quot;:0.032925,&quot;recall_bias&quot;:-0.030343,&quot;fatigue&quot;:-0.0659,&quot;training&quot;:-0.1658,&quot;stress&quot;:0.138},&quot;narrative&quot;:{&quot;k&quot;:0.02667,&quot;recall_bias&quot;:0.029255,&quot;fatigue&quot;:-0.0659,&quot;training&quot;:-0.1658,&quot;stress&quot;:0.138},&quot;spatial_sequence&quot;:{&quot;k&quot;:0.029357,&quot;recall_bias&quot;:0.019255,&quot;fatigue&quot;:-0.0659,&quot;training&quot;:-0.1658,&quot;stress&quot;:0.138},&quot;procedural&quot;:{&quot;k&quot;:0.018074,&quot;recall_bias&quot;:0.06413,&quot;fatigue&quot;:-0.0659,&quot;training&quot;:-0.1658,&quot;stress&quot;:0.138},&quot;other&quot;:{&quot;k&quot;:0.020325,&quot;recall_bias&quot;:-0.011622,&quot;fatigue&quot;:-0.0659,&quot;training&quot;:-0.1658,&quot;stress&quot;:0.138}},&quot;6&quot;:{&quot;fact&quot;:{&quot;k&quot;:0.031018,&quot;recall_bias&quot;:-0.022218,&quot;fatigue&quot;:0.0819,&quot;training&quot;:-0.0056,&quot;stress&quot;:0.1364},&quot;narrative&quot;:{&quot;k&quot;:0.030966,&quot;recall_bias&quot;:0.028666,&quot;fatigue&quot;:0.0819,&quot;training&quot;:-0.0056,&quot;stress&quot;:0.1364},&quot;spatial_sequence&quot;:{&quot;k&quot;:0.030441,&quot;recall_bias&quot;:0.013852,&quot;fatigue&quot;:0.0819,&quot;training&quot;:-0.0056,&quot;stress&quot;:0.1364},&quot;procedural&quot;:{&quot;k&quot;:0.017439,&quot;recall_bias&quot;:0.066154,&quot;fatigue&quot;:0.0819,&quot;training&quot;:-0.0056,&quot;stress&quot;:0.1364},&quot;other&quot;:{&quot;k&quot;:0.015973,&quot;recall_bias&quot;:-0.015168,&quot;fatigue&quot;:0.0819,&quot;training&quot;:-0.0056,&quot;stress&quot;:0.1364}},&quot;7&quot;:{&quot;fact&quot;:{&quot;k&quot;:0.032385,&quot;recall_bias&quot;:-0.023999,&quot;fatigue&quot;:-0.0998,&quot;training&quot;:-0.1453,&quot;stress&quot;:-0.3258},&quot;narrative&quot;:{&quot;k&quot;:0.033431,&quot;recall_bias&quot;:0.029804,&quot;fatigue&quot;:-0.0998,&quot;training&quot;:-0.1453,&quot;stress&quot;:-0.3258},&quot;spatial_sequence&quot;:{&quot;k&quot;:0.029587,&quot;recall_bias&quot;:0.015076,&quot;fatigue&quot;:-0.0998,&quot;training&quot;:-0.1453,&quot;stress&quot;:-0.3258},&quot;procedural&quot;:{&quot;k&quot;:0.019312,&quot;recall_bias&quot;:0.061442,&quot;fatigue&quot;:-0.0998,&quot;training&quot;:-0.1453,&quot;stress&quot;:-0.3258},&quot;other&quot;:{&quot;k&quot;:0.015536,&quot;recall_bias&quot;:-0.011634,&quot;fatigue&quot;:-0.0998,&quot;training&quot;:-0.1453,&quot;stress&quot;:-0.3258}}};
+    const colors = ["#004e89", "#ff6b35", "#2a9d8f", "#8d5a97", "#6b705c", "#d1495b"];
+    const types = ["fact","narrative","spatial_sequence","procedural","other"];
+
+    function drawAxes(svg, w, h, pad) {
+      function mkLine(x1, y1, x2, y2, stroke) {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        el.setAttribute("x1", x1); el.setAttribute("y1", y1);
+        el.setAttribute("x2", x2); el.setAttribute("y2", y2);
+        el.setAttribute("stroke", stroke);
+        svg.appendChild(el);
+      }
+      mkLine(pad.l, pad.t, pad.l, h - pad.b, "#94a093");
+      mkLine(pad.l, h - pad.b, w - pad.r, h - pad.b, "#94a093");
+    }
+
+    function linePath(points, x, y) {
+      return points.map((p, i) => `${i === 0 ? "M" : "L"}${x(p.x)},${y(p.y)}`).join(" ");
+    }
+
+    function renderKChart(weeks) {
+      const svg = document.getElementById("k-chart");
+      const legend = document.getElementById("k-legend");
+      svg.innerHTML = "";
+      legend.innerHTML = "";
+      const w = 960, h = 320, pad = { l: 45, r: 20, t: 20, b: 32 };
+      const maxWeek = Math.max(1, ...weeks);
+      const kVals = [];
+      for (const wk of weeks) for (const t of types) kVals.push(profile[wk][t].k);
+      const maxK = Math.max(0.05, ...kVals);
+      const minK = Math.min(0.007, ...kVals);
+      const x = (n) => pad.l + (n / maxWeek) * (w - pad.l - pad.r);
+      const y = (k) => pad.t + (1 - (k - minK) / (maxK - minK || 1)) * (h - pad.t - pad.b);
+      drawAxes(svg, w, h, pad);
+
+      types.forEach((type, idx) => {
+        const color = colors[idx % colors.length];
+        const points = weeks.map((wk) => ({ x: wk, y: profile[wk][type].k }));
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", linePath(points, x, y));
+        p.setAttribute("fill", "none");
+        p.setAttribute("stroke", color);
+        p.setAttribute("stroke-width", "2");
+        svg.appendChild(p);
+
+        const item = document.createElement("span");
+        item.innerHTML = `<span class='dot' style='background:${color}'></span>${type}`;
+        legend.appendChild(item);
+      });
+    }
+
+    function renderContextChart(weeks) {
+      const svg = document.getElementById("ctx-chart");
+      const legend = document.getElementById("ctx-legend");
+      svg.innerHTML = "";
+      legend.innerHTML = "";
+      const w = 960, h = 320, pad = { l: 45, r: 20, t: 20, b: 32 };
+      const maxWeek = Math.max(1, ...weeks);
+      const x = (n) => pad.l + (n / maxWeek) * (w - pad.l - pad.r);
+      const y = (v) => pad.t + (1 - (v + 0.5) / 1.1) * (h - pad.t - pad.b);
+      drawAxes(svg, w, h, pad);
+
+      const ctxSeries = [
+        ["fatigue", "#d1495b"],
+        ["training", "#2a9d8f"],
+        ["stress", "#004e89"],
+      ];
+      for (const [key, color] of ctxSeries) {
+        const points = weeks.map((wk) => ({ x: wk, y: profile[wk]["fact"][key] }));
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", linePath(points, x, y));
+        p.setAttribute("fill", "none");
+        p.setAttribute("stroke", color);
+        p.setAttribute("stroke-width", "2");
+        svg.appendChild(p);
+
+        const item = document.createElement("span");
+        item.innerHTML = `<span class='dot' style='background:${color}'></span>${key}`;
+        legend.appendChild(item);
+      }
+    }
+
+    function renderTable(weeks) {
+      const body = document.getElementById("rows");
+      body.innerHTML = "";
+      for (const wk of weeks) {
+        for (const t of types) {
+          const v = profile[wk][t];
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${Number(wk) + 1}</td>
+            <td>${t}</td>
+            <td>${v.k}</td>
+            <td>${v.recall_bias}</td>
+            <td>${v.fatigue}</td>
+            <td>${v.training}</td>
+            <td>${v.stress}</td>`;
+          body.appendChild(tr);
+        }
+      }
+    }
+
+    function main() {
+      const weeks = Object.keys(profile).map((k) => Number(k)).sort((a,b) => a - b);
+      if (!weeks.length) {
+        document.getElementById("empty").style.display = "block";
+        return;
+      }
+      document.getElementById("content").style.display = "block";
+      renderKChart(weeks);
+      renderContextChart(weeks);
+      renderTable(weeks);
+    }
+    main();
+  </script>
+</body>
+</html>
